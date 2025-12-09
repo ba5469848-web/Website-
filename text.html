@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lionel Messi — Profile</title>
+  <meta name="description" content="Lionel Messi — biography, club & international career, achievements and stats." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#9aa7bf;
+      --accent:#ffcc00;
+      --glass: rgba(255,255,255,0.04);
+      --radius:14px;
+      --maxw:1100px;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color-scheme: dark;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: linear-gradient(180deg,#071025 0%, #081426 60%), radial-gradient(600px 400px at 10% 10%, rgba(255,204,0,0.03), transparent 10%);
+      color: #e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:32px;
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+      gap:24px;
+      font-size:16px;
+    }
+
+    .container{
+      width:100%;
+      max-width:var(--maxw);
+      display:grid;
+      grid-template-columns: 340px 1fr;
+      gap:28px;
+      align-items:start;
+    }
+
+    /* Responsive stack */
+    @media (max-width:900px){
+      .container{grid-template-columns: 1fr; padding-bottom:40px}
+      header .meta-row{flex-direction:column; gap:8px}
+    }
+
+    /* Left column card */
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius);
+      padding:20px;
+      box-shadow: 0 6px 22px rgba(1,8,20,0.6);
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+
+    .profile-photo{
+      width:100%;
+      border-radius:12px;
+      overflow:hidden;
+      background:linear-gradient(135deg,#071226,#0b1630);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      min-height:220px;
+    }
+    .profile-photo img{width:100%;height:auto;display:block;object-fit:cover}
+
+    h1{font-size:1.6rem;margin:12px 0 6px}
+    .sub{color:var(--muted);font-size:0.95rem;margin-bottom:12px}
+
+    .meta-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+    .meta-item{
+      background:var(--glass);
+      padding:8px 10px;border-radius:999px;font-weight:600;font-size:0.9rem;color:var(--accent);
+      border:1px solid rgba(255,204,0,0.12)
+    }
+
+    .socials{display:flex;gap:10px;margin-top:12px}
+    .socials a{display:inline-flex;align-items:center;gap:8px;padding:8px 10px;background:rgba(255,255,255,0.02);border-radius:8px;color:var(--muted);text-decoration:none;font-weight:600}
+    .socials a:hover{color:#fff}
+
+    .small-list{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+    .small-list li{display:flex;justify-content:space-between;color:var(--muted);font-size:0.95rem}
+
+    /* Right column */
+    main{
+      display:flex;flex-direction:column;gap:18px;
+    }
+
+    .hero{
+      background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:18px;border-radius:14px;border:1px solid rgba(255,255,255,0.03);
+      display:flex;gap:16px;align-items:center;
+    }
+
+    .hero .text{flex:1}
+    .hero .cta{display:flex;gap:10px;align-items:center}
+    .btn{
+      background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px 14px;border-radius:10px;color:var(--muted);text-decoration:none;font-weight:700;cursor:pointer;
+    }
+    .btn.primary{
+      background:linear-gradient(90deg, #ffda6b, #ffcc00);
+      color:#081025;border:none;
+      box-shadow:0 6px 18px rgba(255,204,0,0.12);
+    }
+
+    section.card{
+      padding:18px;
+    }
+
+    .section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+    .section-title h2{margin:0;font-size:1.05rem}
+    .lead{color:var(--muted);margin:8px 0 0}
+
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    @media (max-width:700px){.grid-2{grid-template-columns:1fr}}
+
+    .ach-list{display:flex;flex-direction:column;gap:8px}
+    .ach-list li{background:rgba(255,255,255,0.02);padding:10px;border-radius:10px;color:var(--muted);font-weight:600}
+
+    table{width:100%;border-collapse:collapse;font-size:0.95rem}
+    th,td{padding:10px;text-align:left;border-bottom:1px dashed rgba(255,255,255,0.03)}
+    th{color:var(--muted);font-weight:700}
+
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    @media (max-width:700px){.gallery{grid-template-columns:repeat(2,1fr)}}
+    .gallery img{width:100%;height:120px;object-fit:cover;border-radius:8px}
+
+    footer{color:var(--muted);font-size:0.9rem;text-align:center;margin-top:6px}
+
+    /* subtle focus outline for keyboard users */
+    a:focus, button:focus {outline:3px solid rgba(255,204,0,0.12);outline-offset:3px}
+  </style>
+</head>
+<body>
+  <div class="container" role="main">
+    <!-- LEFT column -->
+    <aside class="card" aria-labelledby="profile-name">
+      <div class="profile-photo" aria-hidden="false">
+        <!-- Replace src with a real image URL if desired -->
+        <img src="https://picsum.photos/seed/messi/640/480" alt="Lionel Messi portrait (placeholder). Replace with real image URL.">
+      </div>
+
+      <header style="margin-top:14px">
+        <h1 id="profile-name">Lionel Messi</h1>
+        <div class="sub">Argentinian forward • One of football's greatest</div>
+
+        <div class="meta-row" aria-hidden="false">
+          <div class="meta-item">🇦🇷 Argentina</div>
+          <div class="meta-item">Forward</div>
+          <div class="meta-item">No. 10</div>
+        </div>
+
+        <div class="socials" aria-label="Quick links">
+          <a href="https://en.wikipedia.org/wiki/Lionel_Messi" target="_blank" rel="noopener noreferrer">Wikipedia</a>
+          <a href="#" onclick="alert('Replace with official profile link'); return false;">Official</a>
+        </div>
+      </header>
+
+      <ul class="small-list" aria-label="Quick facts">
+        <li><span>Full name</span><strong>Lionel Andrés Messi</strong></li>
+        <li><span>Born</span><strong>June 24, 1987</strong></li>
+        <li><span>Height</span><strong>1.70 m</strong></li>
+        <li><span>Position</span><strong>Forward / Attacking Midfielder</strong></li>
+      </ul>
+
+      <div style="margin-top:16px">
+        <strong style="color:var(--accent)">Quick honors</strong>
+        <ul style="margin:10px 0 0;padding-left:16px;color:var(--muted)">
+          <li>Ballon d'Or (multiple)</li>
+          <li>FIFA World Cup Winner (2022)</li>
+          <li>UEFA Champions League winner</li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- RIGHT column -->
+    <main>
+      <div class="hero card" role="region" aria-label="Hero">
+        <div class="text">
+          <h2 style="margin:0 0 6px">Lionel Messi — career at a glance</h2>
+          <p class="lead">World-class playmaker and goalscorer known for dribbling, vision and set-piece excellence. This page gives a compact summary — edit sections to add or update recent club info, season stats, and images.</p>
+        </div>
+        <div class="cta">
+          <button class="btn" onclick="document.getElementById('biog').scrollIntoView({behavior:'smooth'})">Read bio</button>
+          <a class="btn primary" href="#achievements">Highlights</a>
+        </div>
+      </div>
+
+      <section id="biog" class="card" aria-labelledby="biog-title">
+        <div class="section-title"><h2 id="biog-title">Biography</h2></div>
+        <p>
+          Lionel Andrés Messi was born in Rosario, Argentina. A naturally gifted player from a young age, Messi moved to Barcelona's famed La Masia academy where he developed into a generational talent.
+          Known for his low center of gravity, quick dribbling, precise finishing and creative passing, Messi has achieved extraordinary success at club and international level.
+        </p>
+
+        <div class="grid-2" style="margin-top:12px">
+          <div>
+            <h3 style="margin:0 0 8px">Club career (summary)</h3>
+            <p class="lead" style="margin:0">
+              Messi spent the majority of his career at FC Barcelona, where he became the club's all-time top scorer and won numerous domestic and European titles. He later played for Paris Saint-Germain and returned to other clubs as seasons progressed. (Update this section with latest club & season details.)
+            </p>
+          </div>
+          <div>
+            <h3 style="margin:0 0 8px">International career</h3>
+            <p class="lead" style="margin:0">
+              A key player for Argentina, Messi has captained the national side and led them to major trophies, including the Copa América and the FIFA World Cup. His international legacy ranks among football's finest.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="style" class="card" aria-labelledby="style-title">
+        <div class="section-title"><h2 id="style-title">Style of play</h2></div>
+        <p class="lead">Messi combines incredible ball control at speed, rapid changes of direction and exceptional spatial awareness. He's a prolific creator (assists) and finisher (goals), equally dangerous from open play and set pieces. Coaches often deploy him in a
